@@ -1,0 +1,62 @@
+
+programa
+{
+    funcao inicio()
+    {
+        inteiro vetPAR[50]
+        inteiro i, j, aux
+        inteiro maior, menor
+        real soma, media
+
+        soma = 0
+
+        // 1. Imprimir os números de 1 a 100
+        escreva("Números de 1 a 100:\n")
+
+        para (i = 1; i <= 100; i++)
+        {
+            escreva(i, " ")
+
+            // 2. Armazenar os números pares no vetor
+            se (i % 2 == 0)
+            {
+                vetPAR[i / 2 - 1] = i
+            }
+        }
+
+        // 3. Organizar o vetor do maior para o menor
+        para (i = 0; i < 50; i++)
+        {
+            para (j = i + 1; j < 50; j++)
+            {
+                se (vetPAR[i] < vetPAR[j])
+                {
+                    aux = vetPAR[i]
+                    vetPAR[i] = vetPAR[j]
+                    vetPAR[j] = aux
+                }
+            }
+        }
+
+        // 4. Imprimir os números em ordem decrescente
+        escreva("\n\nVetor em ordem decrescente:\n")
+
+        para (i = 0; i < 50; i++)
+        {
+            escreva(vetPAR[i], " ")
+            soma = soma + vetPAR[i]
+        }
+
+        // 5. Calcular a média
+        media = soma / 50
+
+        // 6. Identificar o maior e o menor número
+        maior = vetPAR[0]
+        menor = vetPAR[49]
+
+        // 7. Apresentar os resultados
+        escreva("\n\nMaior número: ", maior)
+        escreva("\nMenor número: ", menor)
+        escreva("\nMédia dos valores: ", media)
+    }
+}
