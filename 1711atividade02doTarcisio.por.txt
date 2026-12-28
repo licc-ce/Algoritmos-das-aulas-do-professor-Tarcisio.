@@ -1,0 +1,67 @@
+
+programa
+{
+    funcao inicio()
+    {
+        inteiro vet[21]
+        inteiro i, indice
+        inteiro maior, menor
+        inteiro soma
+        real media
+
+        soma = 0
+
+        // 1. Solicitar o índice ao usuário
+        escreva("Digite um índice entre 2 e 8: ")
+        leia(indice)
+
+        // 2. Verificar se o índice é válido
+        enquanto (indice < 2 ou indice > 8)
+        {
+            escreva("Índice inválido! Digite um valor entre 2 e 8: ")
+            leia(indice)
+        }
+
+        // 3. Multiplicar os números de 10 a 30
+        // e armazenar os produtos no vetor
+        para (i = 10; i <= 30; i++)
+        {
+            vet[i - 10] = i * indice
+        }
+
+        // 4. Imprimir o vetor e calcular a soma
+        escreva("\nProdutos armazenados no vetor:\n")
+
+        para (i = 0; i < 21; i++)
+        {
+            escreva(vet[i], " ")
+            soma = soma + vet[i]
+        }
+
+        // 5. Identificar o maior e o menor produto
+        maior = vet[0]
+        menor = vet[0]
+
+        para (i = 1; i < 21; i++)
+        {
+            se (vet[i] > maior)
+            {
+                maior = vet[i]
+            }
+
+            se (vet[i] < menor)
+            {
+                menor = vet[i]
+            }
+        }
+
+        // 6. Calcular a média
+        media = soma / 21.0
+
+        // 7. Apresentar os resultados
+        escreva("\n\nSomatório dos produtos: ", soma)
+        escreva("\nMaior produto: ", maior)
+        escreva("\nMenor produto: ", menor)
+        escreva("\nMédia dos produtos: ", media)
+    }
+}
